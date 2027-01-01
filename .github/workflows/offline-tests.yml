@@ -36,6 +36,6 @@ jobs:
           result = re.findall(r'([0-9]+) specs, ([0-9]+) failures?', page)
           print(result)
           if not result or int(result[0][0]) < 81 or int(result[0][1]) != 0:
-              print(re.sub(r'<[^>]+>', ' ', page)[-3000:])
+              print(re.sub(r'<[^>]+>', ' ', page)[:3200])
               sys.exit(1)
           PYTHON

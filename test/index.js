@@ -681,6 +681,7 @@ describe('Component Link', function () {
         app.attach(document.getElementById('main'));
 
         var oldHash = location.hash;
+        document.querySelector('#main a').click();
         var doneDetect = function () {
             if (location.hash !== oldHash) {
                 var a = document.getElementById('main').getElementsByTagName('a')[0];
@@ -714,6 +715,7 @@ describe('Component Link', function () {
         app.attach(document.getElementById('main'));
 
         var oldHash = location.hash;
+        document.querySelector('#main a').click();
         var doneDetect = function () {
             if (location.hash !== oldHash) {
                 var a = document.getElementById('main').getElementsByTagName('a')[0];
@@ -747,6 +749,7 @@ describe('Component Link', function () {
         app.attach(document.getElementById('main'));
 
         var oldHref = location.href;
+        document.querySelector('#main a').click();
         var doneDetect = function () {
             if (location.href !== oldHref) {
                 var a = document.getElementById('main').getElementsByTagName('a')[0];
@@ -782,6 +785,7 @@ describe('Component Link', function () {
         app.attach(document.getElementById('main'));
 
         var oldHref = location.href;
+        document.querySelector('#main a').click();
         var doneDetect = function () {
             if (location.href !== oldHref) {
                 var a = document.getElementById('main').getElementsByTagName('a')[0];
@@ -840,7 +844,8 @@ describe('Synthesis', function () {
         setTimeout(function () {
             expect(routeTimes).toBe(1);
             expect(document.getElementById('main').getElementsByTagName('b')[0].title).toBe('erik');
-            detectDone();
+            document.querySelector('#main a').click();
+            setTimeout(detectDone, 200);
         }, 200);
 
 
@@ -903,7 +908,8 @@ describe('Synthesis', function () {
             expect(myApp.$router === router).toBeTruthy();
             expect(routeTimes).toBe(1);
             expect(document.getElementById('main').getElementsByTagName('b')[0].title).toBe('erik');
-            detectDone();
+            document.querySelector('#main a').click();
+            setTimeout(detectDone, 200);
         }, 222);
 
 
