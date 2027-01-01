@@ -1666,10 +1666,12 @@ describe('Component $router', function() {
                 expect(ps[0].title).toBe('erik');
                 expect(location.pathname).toBe('/dr/10/erik');
 
-                history.back();
-                history.back();
-
-                setTimeout(done, 200);
+                // Finish only after the browser restores the previous route.
+                window.addEventListener('popstate', function restored() {
+                    window.removeEventListener('popstate', restored);
+                    setTimeout(done, 200);
+                });
+                history.go(-2);
             }, 222)
         }, 222)
     });
@@ -1717,10 +1719,12 @@ describe('Component $router', function() {
                 expect(ps[0].title).toBe('erik');
                 expect(location.pathname).toBe('/dr/10_1/erik');
 
-                history.back();
-                history.back();
-
-                setTimeout(done, 200);
+                // Finish only after the browser restores the previous route.
+                window.addEventListener('popstate', function restored() {
+                    window.removeEventListener('popstate', restored);
+                    setTimeout(done, 200);
+                });
+                history.go(-1);
             }, 222)
         }, 222)
     });
@@ -1763,10 +1767,12 @@ describe('Component $router', function() {
                 expect(location.pathname).toBe('/dr/11');
                 expect(location.href).toContain('name=erik');
 
-                history.back();
-                history.back();
-
-                setTimeout(done, 200);
+                // Finish only after the browser restores the previous route.
+                window.addEventListener('popstate', function restored() {
+                    window.removeEventListener('popstate', restored);
+                    setTimeout(done, 200);
+                });
+                history.go(-2);
             }, 222)
         }, 222)
     });
@@ -1809,10 +1815,12 @@ describe('Component $router', function() {
                 expect(location.pathname).toBe('/dr/11_1');
                 expect(location.href).toContain('name=erik');
 
-                history.back();
-                history.back();
-
-                setTimeout(done, 200);
+                // Finish only after the browser restores the previous route.
+                window.addEventListener('popstate', function restored() {
+                    window.removeEventListener('popstate', restored);
+                    setTimeout(done, 200);
+                });
+                history.go(-1);
             }, 222)
         }, 222)
     });
